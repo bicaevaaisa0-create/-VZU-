@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Veritas Zenith University — Royal Core</title>
+
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<!-- Panolens -->
+<script src="https://cdn.jsdelivr.net/npm/three@0.158.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/panolens@0.12.0/build/panolens.min.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/panolens@0.12.0/build/panolens.min.css">
+
+<style>
+:root{
+  --bg1: #64d8d1;
+  --bg2: #e1f5f4;
+  --gold1: #d4af37;
+  --gold2: #f0d88a;
+  --text-main: #3b2f2f; /* Тёмно-шоколадный цвет текста */
+  --text-light: #ffffff;
+  --card-bg: rgba(255,255,255,0.12);
+  --card-border: rgba(212,175,55,0.3);
+  --shadow-strong: rgba(0,0,0,0.2);
+  --shadow-light: rgba(212,175,55,0.2);
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%; font-family:'Poppins',sans-serif; background: linear-gradient(180deg,var(--bg1),var(--bg2)); color:var(--text-main); line-height:1.5;}
+
+a{text-decoration:none;color:inherit;}
+.container{width:min(1200px,94%);margin:0 auto;}
+
+nav{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:20px 50px;
+  background: rgba(255,255,255,0.08);backdrop-filter: blur(6px);
+  border-bottom: 1px solid var(--card-border);
+  box-shadow: 0 6px 20px var(--shadow-light);
+  position:sticky; top:0; z-index:50;
+}
+.logo-container{display:flex;align-items:center;gap:15px;}
+.logo-img{height:50px;width:auto;border-radius:12px;box-shadow:0 6px 20px var(--shadow-light);}
+.logo-text{font-family:'Cinzel',serif;font-size:26px;color:var(--gold1);font-weight:700;text-shadow:0 2px 6px var(--shadow-strong);}
+.menu a{text-transform:uppercase;font-weight:600;font-size:14px;padding:6px 12px;border-radius:12px;transition: all 0.3s ease;}
+.menu a:hover{background: linear-gradient(90deg,var(--gold1),var(--gold2));color:#1c1c1c;box-shadow:0 6px 20px var(--shadow-light);}
+
+.hero{position:relative;padding:48px 0 80px;display:flex;justify-content:center;text-align:center;overflow:visible;}
+.hero-card{background:var(--card-bg);border: 2px solid var(--gold1);border-radius:20px;box-shadow:0 18px 60px var(--shadow-strong);padding:48px;position:relative;overflow:hidden;}
+.hero-inner{display:flex;gap:36px;align-items:center;justify-content:space-between;flex-wrap:wrap;}
+.hero-left{max-width:640px;text-align:left;}
+.hero-left h1{font-family:'Cinzel',serif;font-size:48px;color:var(--gold1);text-shadow:0 2px 6px var(--shadow-strong);margin-bottom:12px;}
+.hero-left p{color:var(--text-main);font-size:16px;margin-bottom:22px;}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap;}
+.btn-primary{background:linear-gradient(90deg,var(--gold1),var(--gold2));color:#1c1c1c;font-weight:700;padding:12px 24px;border-radius:999px;box-shadow:0 8px 30px var(--shadow-light);border:none;transition:transform 0.2s ease;}
+.btn-primary:hover{transform:scale(1.05);box-shadow:0 12px 40px var(--shadow-light);}
+.btn-ghost{background: rgba(255,255,255,0.08);color:var(--text-main);border:1px solid var(--gold1);padding:12px 20px;border-radius:999px;transition:all 0.2s ease;}
+.btn-ghost:hover{background: linear-gradient(90deg,var(--gold1),var(--gold2));color:#1c1c1c;box-shadow:0 6px 20px var(--shadow-light);}
+
+.hero-right{display:flex;gap:18px;align-items:center;justify-content:center;flex-wrap:wrap;}
+.stat{width:200px;border-radius:14px;padding:18px;background: rgba(255,255,255,0.08);box-shadow:0 8px 30px var(--shadow-light);text-align:center;}
+.stat h4{margin-bottom:8px;color:var(--gold1);font-family:'Cinzel',serif;}
+.stat p{font-size:14px;color:var(--text-main);}
+
+.section-wrap{background:var(--card-bg);border-radius:16px;padding:28px;margin-bottom:30px;border:2px solid var(--gold1);box-shadow:0 12px 40px var(--shadow-strong);position:relative;}
+.section-wrap::before{content:"";position:absolute;inset:0;border-radius:16px;background:radial-gradient(circle at top left, rgba(212,175,55,0.08), transparent 60%);pointer-events:none;}
+.section-title h2{font-family:'Cinzel',serif;font-size:24px;color: var(--gold1);text-shadow:0 2px 6px var(--shadow-light);}
+.section-text p,h3, li{color:var(--text-main);margin:12px 0;}
+
+.columns{display:flex;gap:26px;flex-wrap:wrap;}
+.col{flex:1;min-width:260px;}
+
+.programs{display:flex;gap:18px;flex-wrap:wrap;justify-content:center;margin-top:18px;}
+.prog-card{background: rgba(255,255,255,0.08);border-radius:16px;padding:18px;box-shadow:0 8px 30px var(--shadow-light);border:1px solid var(--gold2);transition:all 0.3s ease;}
+.prog-card:hover{transform:translateY(-6px);box-shadow:0 12px 40px var(--shadow-light);}
+
+.accordion {max-width:960px;margin:18px auto 40px;}
+.accordion-item{margin-bottom:12px;overflow:hidden;border-radius:12px;border:1px solid rgba(255,255,255,0.08);}
+.accordion-head{background: rgba(255,255,255,0.08);padding:16px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;border-radius:12px;border:1px solid var(--gold2);transition:all 0.3s ease;color:var(--text-main);}
+.accordion-head:hover{background: linear-gradient(90deg,var(--gold1),var(--gold2));color:#1c1c1c;}
+.accordion-body{max-height:0;overflow:hidden;transition:max-height .36s ease;background: rgba(0,0,0,0.05);padding:0 18px;}
+.accordion-body p{padding:14px 0;color:var(--text-main);}
+
+#ai-toggle{position:fixed;right:28px;bottom:28px;z-index:90;background:linear-gradient(90deg,var(--gold1),var(--gold2));color:#1c1c1c;border-radius:999px;padding:14px 18px;font-weight:700;box-shadow:0 12px 40px var(--shadow-light);cursor:pointer;border:none;}
+#ai-panel{position:fixed;right:28px;bottom:86px;width:360px;max-width:92%;background: rgba(255,255,255,0.12);border-radius:14px;box-shadow:0 20px 60px var(--shadow-strong);padding:14px;display:none;z-index:95;color:var(--text-main);}
+#ai-panel .ai-header{display:flex;justify-content:space-between;align-items:center;padding-bottom:8px;border-bottom:1px solid rgba(255,255,255,0.08);}
+#ai-panel .ai-body{padding:12px 0;max-height:220px;overflow-y:auto;}
+#ai-panel input{width:100%;padding:10px 12px;border-radius:10px;border:1px solid rgba(0,0,0,0.06);outline:none;margin-top:10px;}
+
+footer{background: rgba(255,255,255,0.08);border-top:2px solid var(--gold1);color:var(--text-main);text-align:center;padding:28px 0;box-shadow:0 -6px 20px var(--shadow-light);}
+
+@media(max-width:900px){.hero-left h1{font-size:36px}.hero-card{padding:28px}.hero-right{justify-content:center}.stat{width:140px}}
+@media(max-width:560px){.hero-left{text-align:center}.hero-left h1{font-size:28px}.columns{flex-direction:column}}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <div class="logo-container">
+    <img src="5303408214353317837.jpg" alt="Логотип" class="logo-img">
+    <span class="logo-text">Veritas Zenith University</span>
+  </div>
+  <div class="menu">
+    <a href="#about">Об университете</a>
+    <a href="#programs">Программы</a>
+    <a href="#tour">3D-тур</a>
+    <a href="#international">Международное</a>
+    <a href="#ai-section">ИИ-помощник</a>
+    <a href="#contacts">Контакты</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="container hero-card">
+    <div class="hero-inner">
+      <div class="hero-left">
+        <h1>Veritas Zenith University</h1>
+        <p>Университет будущего: знания, инновации, культура. Добро пожаловать в академию, где рождаются лидеры.</p>
+        <div class="hero-cta">
+          <button class="btn-primary" onclick="document.getElementById('programs').scrollIntoView({behavior:'smooth'})">Найти программу</button>
+          <button class="btn-ghost" onclick="document.getElementById('about').scrollIntoView({behavior:'smooth'})">Узнать больше</button>
+        </div>
+      </div>
+      <div class="hero-right">
+        <div class="stat"><h4>100+</h4><p>Программ и курсов</p></div>
+        <div class="stat"><h4>40+</h4><p>Международных партнёров</p></div>
+        <div class="stat"><h4>Глобально</h4><p>Учёба и стажировки по всему миру</p></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+
+  <!-- Об университете -->
+  <section id="about" class="content">
+    <div class="section-wrap">
+      <div class="section-title"><h2>1. Об университете</h2></div>
+      <div class="section-text">
+        <div class="columns">
+          <div class="col">
+            <h3>Миссия и ценности</h3>
+            <p>Формирование нового поколения лидеров через знания и инновации.</p>
+            <h3>История университета</h3>
+            <p>Основан как центр передовых технологий, став международным кампусом.</p>
+          </div>
+          <div class="col">
+            <h3>Лидерство и руководство</h3>
+            <p>Команда мирового уровня формирует стратегию развития и качества образования.</p>
+            <h3>Достижения и награды</h3>
+            <p>Входит в число ведущих образовательных учреждений региона.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Программы -->
+  <section id="programs" class="content">
+    <div class="section-wrap">
+      <div class="section-title"><h2>2. Учебные программы</h2></div>
+      <div class="section-text">
+        <h3>Факультеты и направления</h3>
+        <p>Инженерия, IT, бизнес, гуманитарные науки, дизайн, медицина.</p>
+        <h3>Программы и курсы</h3>
+        <p>Каждая программа имеет подробное описание и учебный план.</p>
+        <h3>Карьерные возможности</h3>
+        <p>Стажировки, партнерские компании, международные проекты.</p>
+        <div class="programs">
+          <div class="prog-card"><h3>Компьютерные науки</h3><p>AI, Data Science и технологии будущего.</p></div>
+          <div class="prog-card"><h3>Бизнес и менеджмент</h3><p>Финансы, управление, предпринимательство.</p></div>
+          <div class="prog-card"><h3>Дизайн и медиа</h3><p>UX/UI, графический дизайн, анимация.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3D тур -->
+  <section id="tour" class="content">
+    <div class="section-wrap">
+      <div class="section-title"><h2>3. 3D-тур по кампусу</h2></div>
+      <div class="section-text">
+        <p>Раздел позволяет посетителям виртуально исследовать университет.</p>
+        <div id="campus360" style="width:100%;height:400px;border-radius:20px;overflow:hidden;box-shadow:0 12px 40px var(--shadow-strong);"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Международное сотрудничество -->
+  <section id="international" class="content">
+    <div class="section-wrap">
+      <div class="section-title"><h2>4. Международное сотрудничество</h2></div>
+      <div class="section-text">
+        <p>Программы обмена, партнёрские университеты, возможности для иностранных студентов.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ИИ помощник -->
+  <section id="ai-section" class="content">
+    <div class="section-wrap">
+      <div class="section-title"><h2>5. ИИ-помощник университета</h2></div>
+      <div class="section-text">
+        <ul style="margin-left:18px;">
+          <li>Ответы на вопросы о поступлении и программах</li>
+          <li>Сравнение учебных программ</li>
+          <li>Персональные рекомендации</li>
+          <li>Виртуальный диалог с деканами</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Контакты -->
+  <section id="contacts" class="content">
+    <div class="section-wrap">
+      <div class="section-title"><h2>6. Контакты и поддержка</h2></div>
+      <div class="section-text">
+        <p>Телефон, email, адрес кампуса, социальные сети и онлайн-форма.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<button id="ai-toggle">ИИ-помощник</button>
+<div id="ai-panel">
+  <div class="ai-header">
+    <strong>ИИ-помощник</strong>
+    <button onclick="closeAI()">✕</button>
+  </div>
+  <div class="ai-body">
+    <p>Введите вопрос и получите ответ о программах и поступлении.</p>
+    <input id="ai-input" placeholder="Например: Какие документы нужны?" />
+    <div style="margin-top:10px; display:flex; gap:8px; justify-content:flex-end;">
+      <button onclick="sendAI()" style="background:var(--gold1);border:none;padding:8px 12px;border-radius:8px;font-weight:700;cursor:pointer">Отправить</button>
+      <button onclick="closeAI()" style="background:transparent;border:1px solid rgba(0,0,0,0.06);padding:8px 12px;border-radius:8px;cursor:pointer">Отмена</button>
+    </div>
+    <div id="ai-response" style="margin-top:12px;"></div>
+  </div>
+</div>
+
+<footer class="container">
+  <p>© Veritas Zenith University — Все права защищены</p>
+</footer>
+
+<script>
+// Smooth scroll menu
+document.querySelectorAll('nav .menu a').forEach(a=>{
+  a.addEventListener('click', e=>{
+    e.preventDefault();
+    const t=document.querySelector(a.getAttribute('href'));
+    if(t) t.scrollIntoView({behavior:'smooth',block:'start'});
+  });
+});
+
+// AI panel
+const aiToggle=document.getElementById('ai-toggle');
+const aiPanel=document.getElementById('ai-panel');
+aiToggle.addEventListener('click', ()=>aiPanel.style.display='block');
+function closeAI(){aiPanel.style.display='none';}
+function sendAI(){document.getElementById('ai-response').innerHTML='Ответ ИИ: Пока пример.'}
+
+// Панорама 3D
+const panorama = new PANOLENS
